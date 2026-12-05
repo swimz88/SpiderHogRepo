@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class playerMovement : MonoBehaviour
 {
@@ -32,19 +33,40 @@ public class playerMovement : MonoBehaviour
     public float groundPoundSpeed = 75f;
     public float groundPoundHorizontalSpeed = 0.5f;
 
+    public float groundPoundDamage = 20f;
+    public float groundPoundRadius = 6f;
+    public float groundPoundDamageScaling = 0.4f;
+
+    private bool groundPoundImpactTriggered = false;
+
+    [Header("Seismic Impact")]
+    public float seismicImpactCooldown = 5f;
+
+    private float seismicImpactTimer = 0f;
+
+    [Header("Phase Dash")]
+    public float phaseDashBaseDuration = 0.5f;
+    public float phaseDashExtraDurationPerStack = 0.25f;
+    public float phaseDashCooldown = 3f;
+
+    private float phaseDashTimer = 0f;
+
+    private playerHealth health;
+
     private CharacterController controller;
     private playerUpgrades upgrades;
 
     private Vector3 horizontalVelocity;
     private float verticalVelocity;
 
-    private bool hasAirDashed = false;
+    private int airDashesUsed = 0;
     private bool hasGroundPounded = false;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
         upgrades = GetComponent<playerUpgrades>();
+        health = GetComponent<playerHealth>();
 
         if (grapple == null)
         {
@@ -86,7 +108,7 @@ public class playerMovement : MonoBehaviour
         if (isGrounded && verticalVelocity < 0f)
         {
             verticalVelocity = -2f;
-            hasAirDashed = false;
+            airDashesUsed = 0;
             hasGroundPounded = false;
         }
 
@@ -97,21 +119,22 @@ public class playerMovement : MonoBehaviour
             {
                 verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
             }
-            else if (!hasAirDashed)
+            else if (airDashesUsed < GetMaxAirDashes())
             {
                 PerformAirDash();
             }
         }
 
         // GROUND POUND
-        if (Input.GetKeyDown(KeyCode.LeftShift) && !isGrounded && !hasGroundPounded)
-        {
-            verticalVelocity = -groundPoundSpeed;
+            if (Input.GetKeyDown(KeyCode.LeftShift) && !isGrounded && !hasGroundPounded)
+            {
+                verticalVelocity = -groundPoundSpeed;
 
-            horizontalVelocity *= groundPoundHorizontalSpeed;
+                horizontalVelocity *= groundPoundHorizontalSpeed;
 
-            hasGroundPounded = true;
-        }
+                hasGroundPounded = true;
+                groundPoundImpactTriggered = false;
+            }
 
         // GRAVITY
         verticalVelocity += gravity * Time.deltaTime;
@@ -122,10 +145,27 @@ public class playerMovement : MonoBehaviour
 
         CollisionFlags collisionFlags = controller.Move(finalVelocity * Time.deltaTime);
 
+        // Detect ground pound landing.
+        if (hasGroundPounded && !groundPoundImpactTriggered && (collisionFlags & CollisionFlags.Below) != 0)
+        {
+            GroundPoundImpact();
+        }
+
         if ((collisionFlags & CollisionFlags.Above) != 0 && verticalVelocity > 0f)
         {
             verticalVelocity = 0f;
         }
+
+        if (seismicImpactTimer > 0f)
+        {
+            seismicImpactTimer -= Time.deltaTime;
+        }
+
+        if (phaseDashTimer > 0f)
+        {
+            phaseDashTimer -= Time.deltaTime;
+        }
+
     }
 
     void HandleGroundMovement(Vector3 inputDirection, bool isMoving, bool isSprinting)
@@ -233,7 +273,20 @@ public class playerMovement : MonoBehaviour
         // Looking up or down affects the vertical dash.
         verticalVelocity += dashDirection.y * airDashSpeed;
 
-        hasAirDashed = true;
+        airDashesUsed++;
+
+        // Check whether Phase Dash is unlocked.
+        int phaseDashStacks = upgrades != null ? upgrades.GetUpgradeStacks("rare_phasedash") : 0;
+
+        // Activate Phase Dash if unlocked and off cooldown.
+        if (phaseDashStacks > 0 && phaseDashTimer <= 0f && health != null)
+        {
+            float duration = phaseDashBaseDuration + (phaseDashStacks - 1) * phaseDashExtraDurationPerStack;
+
+            health.ActivatePhaseDash(duration);
+
+            phaseDashTimer = phaseDashCooldown;
+        }
     }
 
     void OnControllerColliderHit(ControllerColliderHit hit)
@@ -281,7 +334,60 @@ public class playerMovement : MonoBehaviour
         horizontalVelocity = Vector3.zero;
         verticalVelocity = -2f;
 
-        hasAirDashed = false;
+        airDashesUsed = 0;
         hasGroundPounded = false;
+    }
+
+    void GroundPoundImpact()
+    {
+        groundPoundImpactTriggered = true;
+
+        // Check whether Seismic Impact is unlocked.
+        int stacks = upgrades != null ? upgrades.GetUpgradeStacks("rare_seismicimpact") : 0;
+
+        // No damage until the ability is purchased.
+        if (stacks <= 0)
+            return;
+
+        // Check cooldown.
+        if (seismicImpactTimer > 0f)
+        {
+            Debug.Log("Seismic Impact is on cooldown!");
+            return;
+        }
+
+        // Start cooldown.
+        seismicImpactTimer = seismicImpactCooldown;
+
+        // First purchase gives base damage.
+        // Every additional purchase increases damage by 40%.
+        float finalDamage = groundPoundDamage * Mathf.Pow(1f + groundPoundDamageScaling, stacks - 1);
+
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, groundPoundRadius);
+
+        HashSet<enemyHealth> damagedEnemies = new HashSet<enemyHealth>();
+
+        foreach (Collider hit in hitColliders)
+        {
+            enemyHealth enemy = hit.GetComponentInParent<enemyHealth>();
+
+            if (enemy == null || damagedEnemies.Contains(enemy))
+                continue;
+
+            damagedEnemies.Add(enemy);
+
+            enemy.TakeDamage(finalDamage);
+
+            Debug.Log("Ground Pound hit " + enemy.name + " for " + finalDamage + " damage!");
+        }
+
+        Debug.Log("GROUND POUND IMPACT! Damage: " + finalDamage);
+    }
+
+    int GetMaxAirDashes()
+    {
+        int afterburnerLevel = upgrades != null ? upgrades.GetAbilityLevel(UpgradeEffect.ExtraDash) : 0;
+
+        return 1 + afterburnerLevel;
     }
 }

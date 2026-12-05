@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class enemyHealth : MonoBehaviour
 {
@@ -15,10 +16,16 @@ public class enemyHealth : MonoBehaviour
     public int killReward = 10;
     private playerCurrency currency;
 
+    private playerHealth playerHP;
+    private playerUpgrades upgrades;
+
     void Start()
     {
         currentHealth = maxHealth;
         currency = FindFirstObjectByType<playerCurrency>();
+
+        playerHP = FindFirstObjectByType<playerHealth>();
+        upgrades = FindFirstObjectByType<playerUpgrades>();
     }
 
     void Update()
@@ -53,6 +60,8 @@ public class enemyHealth : MonoBehaviour
             return;
 
         isDead = true;
+        ApplyBloodlust();
+        ApplyChainReaction();
 
         Debug.Log(gameObject.name + " died.");
 
@@ -71,5 +80,66 @@ public class enemyHealth : MonoBehaviour
         }
 
         Destroy(gameObject);
+    }
+
+    void ApplyBloodlust()
+    {
+        if (upgrades == null || playerHP == null)
+            return;
+
+        int level = upgrades.GetAbilityLevel(UpgradeEffect.Vampirism);
+
+        if (level <= 0)
+            return;
+
+        UpgradeData data = upgrades.GetAbilityData(UpgradeEffect.Vampirism);
+
+        if (data == null)
+            return;
+
+        float healAmount = data.effectValue * level;
+
+        playerHP.Heal(healAmount);
+
+        Debug.Log("Bloodlust! Healing: " + healAmount);
+    }
+
+    void ApplyChainReaction()
+    {
+        if (upgrades == null)
+            return;
+
+        int level = upgrades.GetAbilityLevel(UpgradeEffect.DeathExplosion);
+
+        if (level <= 0)
+            return;
+
+        UpgradeData data = upgrades.GetAbilityData(UpgradeEffect.DeathExplosion);
+
+        if (data == null)
+            return;
+
+        float damage = data.effectValue * level;
+
+        float radius = data.secondaryValue * (1f + (level - 1) * 0.25f);
+
+        Collider[] hits = Physics.OverlapSphere(transform.position, radius);
+
+        HashSet<enemyHealth> damagedEnemies = new HashSet<enemyHealth>();
+
+        foreach (Collider hit in hits)
+        {
+            enemyHealth enemy = hit.GetComponentInParent<enemyHealth>();
+
+            if (enemy == null || enemy == this)
+                continue;
+
+            if (damagedEnemies.Add(enemy))
+            {
+                enemy.TakeDamage(damage);
+            }
+        }
+
+        Debug.Log("Chain Reaction! Damage: " + damage + " | Radius: " + radius);
     }
 }

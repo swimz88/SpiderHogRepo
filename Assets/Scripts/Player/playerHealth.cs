@@ -23,9 +23,8 @@ public class playerHealth : MonoBehaviour
     private float currentHealth;
     private bool isDead = false;
     private bool isRespawning = false;
-    private bool isInvulnerable = false;
-
-    private float invulnerabilityTimer;
+    private float respawnInvulnerabilityTimer = 0f;
+    private float phaseDashInvulnerabilityTimer = 0f;
 
     private CharacterController controller;
 
@@ -57,16 +56,16 @@ public class playerHealth : MonoBehaviour
         if (isDead || isRespawning)
             return;
 
-        // Update temporary damage immunity.
-        if (isInvulnerable)
+        // Update respawn invulnerability.
+        if (respawnInvulnerabilityTimer > 0f)
         {
-            invulnerabilityTimer -= Time.deltaTime;
+            respawnInvulnerabilityTimer -= Time.deltaTime;
+        }
 
-            if (invulnerabilityTimer <= 0f)
-            {
-                isInvulnerable = false;
-                Debug.Log("Respawn protection ended.");
-            }
+        // Update Phase Dash invulnerability.
+        if (phaseDashInvulnerabilityTimer > 0f)
+        {
+            phaseDashInvulnerabilityTimer -= Time.deltaTime;
         }
 
         // Falling triggers a respawn, not death.
@@ -85,14 +84,13 @@ public class playerHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        if (isDead || isRespawning || isInvulnerable)
+        if (isDead || isRespawning || respawnInvulnerabilityTimer > 0f || phaseDashInvulnerabilityTimer > 0f)
             return;
 
         currentHealth -= damage;
         currentHealth = Mathf.Max(currentHealth, 0f);
 
-        Debug.Log("Player took " + damage +
-                  " damage. Health: " + currentHealth);
+        Debug.Log("Player took " + damage + " damage. Health: " + currentHealth);
 
         if (currentHealth <= 0f)
         {
@@ -145,13 +143,9 @@ public class playerHealth : MonoBehaviour
         if (isDead)
             yield break;
 
-        Vector3 destination = respawnPoint != null
-            ? respawnPoint.position
-            : initialSpawnPosition;
+        Vector3 destination = respawnPoint != null ? respawnPoint.position : initialSpawnPosition;
 
-        Quaternion destinationRotation = respawnPoint != null
-            ? respawnPoint.rotation
-            : initialSpawnRotation;
+        Quaternion destinationRotation = respawnPoint != null ? respawnPoint.rotation : initialSpawnRotation;
 
         transform.SetPositionAndRotation(destination, destinationRotation);
 
@@ -163,9 +157,7 @@ public class playerHealth : MonoBehaviour
 
         isRespawning = false;
 
-        // Preserve health, but temporarily prevent damage.
-        isInvulnerable = true;
-        invulnerabilityTimer = respawnInvulnerability;
+        respawnInvulnerabilityTimer = respawnInvulnerability;
 
         SetPlayerControls(true);
 
@@ -229,5 +221,15 @@ public class playerHealth : MonoBehaviour
         currentHealth += amount;
 
         Debug.Log("Maximum health increased to " + maxHealth + ". Current health: " + currentHealth);
+    }
+
+    public void ActivatePhaseDash(float duration)
+    {
+        if (isDead || isRespawning || duration <= 0f)
+            return;
+
+        phaseDashInvulnerabilityTimer = Mathf.Max(phaseDashInvulnerabilityTimer, duration);
+
+        Debug.Log("PHASE DASH! Invulnerable for " + duration + " seconds.");
     }
 }
