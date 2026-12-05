@@ -228,6 +228,7 @@ GameObject:
   - component: {fileID: 50719578}
   - component: {fileID: 50719579}
   - component: {fileID: 50719580}
+  - component: {fileID: 50719581}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -490,6 +491,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5dcd55b57a7b6f408b9312241ee26dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::playerUpgrades
+--- !u!114 &50719581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 50719572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60fa5f98001da1f4183703e16ec62281, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::playerAbilities
+  thunderfieldRadiusScaling: 0.25
+  thunderfieldCooldownScaling: 0.1
+  thunderfieldMinimumCooldown: 0.5
 --- !u!1 &53669960
 GameObject:
   m_ObjectHideFlags: 0
@@ -2736,6 +2752,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 82a79a4c8dbc85045a7957219745d281, type: 2}
   - {fileID: 11400000, guid: 49ce58a4e68b73d4bad626e56150cf4a, type: 2}
   - {fileID: 11400000, guid: fd39087289f75c54e843ec160335ed43, type: 2}
+  - {fileID: 11400000, guid: 835d6a3c231bdd34a85f4795490dd76d, type: 2}
   slotCount: 3
   commonChance: 0
   rareChance: 0
