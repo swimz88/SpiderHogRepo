@@ -16,7 +16,7 @@ MonoBehaviour:
   upgradeName: Rapid Fire
   description: Reduces firing cooldown by 25% for 45 seconds
   rarity: 0
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 07458dadb5bb7e84893f1a8e39746c68, type: 3}
   price: 50
   category: 1
   effect: 4

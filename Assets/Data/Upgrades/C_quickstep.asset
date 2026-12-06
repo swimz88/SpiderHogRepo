@@ -16,7 +16,7 @@ MonoBehaviour:
   upgradeName: Quickstep
   description: Increases movement speed by 5%
   rarity: 0
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 50233716f83507548b5799504d510bc7, type: 3}
   price: 75
   category: 0
   effect: 1

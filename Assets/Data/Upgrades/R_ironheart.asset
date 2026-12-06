@@ -16,7 +16,7 @@ MonoBehaviour:
   upgradeName: Iron Heart
   description: Increases max health by 25
   rarity: 1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 9801d37ce12b58e448a40b17b6932f7f, type: 3}
   price: 100
   category: 0
   effect: 6

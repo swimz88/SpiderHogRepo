@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77af49f4e4f0c204baf7836bd87ad1be, type: 3}
+  m_Name: L_inferno
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  upgradeID: legendary_inferno
+  upgradeName: Inferno
+  description: Launch an explosive fireball using (C)
+  rarity: 2
+  icon: {fileID: 21300000, guid: 4721ba3109659d94ba48d6c55af92c73, type: 3}
+  price: 500
+  category: 3
+  effect: 9
+  effectValue: 50
+  secondaryValue: 5
+  duration: 5
+  cooldown: 15
+  maxStacks: 0

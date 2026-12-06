@@ -16,7 +16,7 @@ MonoBehaviour:
   upgradeName: Phase Dash
   description: Grants brief invulnerability during air dash
   rarity: 1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: a3d6ba782693d3f43884c14bdac1203b, type: 3}
   price: 120
   category: 0
   effect: 8

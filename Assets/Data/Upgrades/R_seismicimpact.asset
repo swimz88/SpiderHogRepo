@@ -16,7 +16,7 @@ MonoBehaviour:
   upgradeName: Seismic Impact
   description: Increases ground pound damage by 40%
   rarity: 1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 86b48d8ba79538c4aa5397c236943249, type: 3}
   price: 200
   category: 0
   effect: 7

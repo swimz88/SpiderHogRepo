@@ -16,7 +16,7 @@ MonoBehaviour:
   upgradeName: Grappling Mastery
   description: Reduces grapple cooldown by 30%
   rarity: 1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: cfa340f3dae85b24b947f8502cfc5a32, type: 3}
   price: 180
   category: 0
   effect: 3

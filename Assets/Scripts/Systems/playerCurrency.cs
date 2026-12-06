@@ -1,36 +1,43 @@
 using UnityEngine;
 
+using UnityEngine;
+
 public class playerCurrency : MonoBehaviour
 {
     [Header("Currency")]
-    [SerializeField] private int startingCurrency = 0;
+    [SerializeField] private int startingCurrency = 50;
     [SerializeField] private int currentCurrency;
+
+    [Header("Run Statistics")]
+    private int totalCurrencyEarned = 0;
 
     void Awake()
     {
         currentCurrency = startingCurrency;
+        totalCurrencyEarned = 0;
     }
 
-    // Returns the player's current money.
     public int GetCurrency()
     {
         return currentCurrency;
     }
 
-    // Adds money to the player's balance.
+    public int GetTotalCurrencyEarned()
+    {
+        return totalCurrencyEarned;
+    }
+
     public void AddCurrency(int amount)
     {
         if (amount <= 0)
             return;
 
         currentCurrency += amount;
+        totalCurrencyEarned += amount;
 
-        Debug.Log("Earned $" + amount +
-                  ". Current balance: $" + currentCurrency);
+        Debug.Log("Earned $" + amount + ". Total earned: $" + totalCurrencyEarned + ". Current balance: $" + currentCurrency);
     }
 
-    // Attempts to purchase something.
-    // Returns false if the player cannot afford it.
     public bool TrySpendCurrency(int amount)
     {
         if (amount <= 0 || currentCurrency < amount)
@@ -41,16 +48,15 @@ public class playerCurrency : MonoBehaviour
 
         currentCurrency -= amount;
 
-        Debug.Log("Spent $" + amount +
-                  ". Remaining balance: $" + currentCurrency);
+        Debug.Log("Spent $" + amount + ". Remaining balance: $" + currentCurrency);
 
         return true;
     }
 
-    // Resets money when a new run begins.
     public void ResetCurrency()
     {
         currentCurrency = startingCurrency;
+        totalCurrencyEarned = 0;
 
         Debug.Log("Currency reset to $" + currentCurrency);
     }

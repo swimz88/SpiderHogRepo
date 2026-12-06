@@ -16,7 +16,7 @@ MonoBehaviour:
   upgradeName: Damage Boost
   description: Increases weapon damage by 5%
   rarity: 0
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 12a6966bc6b9bd74d90cd147f24b36d4, type: 3}
   price: 50
   category: 0
   effect: 0

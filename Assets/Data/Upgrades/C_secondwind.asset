@@ -16,7 +16,7 @@ MonoBehaviour:
   upgradeName: Second Wind
   description: Restores 50 health
   rarity: 0
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 847e1acd7135db4408915fb319465ce7, type: 3}
   price: 25
   category: 2
   effect: 5

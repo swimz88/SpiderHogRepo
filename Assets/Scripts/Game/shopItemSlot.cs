@@ -14,6 +14,7 @@ public class shopItemSlot : MonoBehaviour
 
     public Button buyButton;
     public TMP_Text buyButtonText;
+    public Image itemIcon;
 
     [Header("Rarity Frames")]
     public Sprite commonFrame;
@@ -35,6 +36,13 @@ public class shopItemSlot : MonoBehaviour
         }
 
         gameObject.SetActive(true);
+
+        // Display the upgrade icon.
+        if (itemIcon != null)
+        {
+            itemIcon.sprite = upgrade.icon;
+            itemIcon.enabled = upgrade.icon != null;
+        }
 
         itemName.text = upgrade.upgradeName;
         itemDescription.text = upgrade.description;

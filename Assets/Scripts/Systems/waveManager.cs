@@ -37,6 +37,11 @@ public class waveManager : MonoBehaviour
     public int noFallBonus = 25;
 
     private int fallsThisWave = 0;
+
+    [Header("Run Statistics")]
+    private int totalEnemiesKilled = 0;
+    private int totalPlayerFalls = 0;
+
     private playerCurrency currency;
     private merchantManager merchant;
 
@@ -176,10 +181,17 @@ public class waveManager : MonoBehaviour
         onBreak = false;
 
         playerHealth health = FindFirstObjectByType<playerHealth>();
-
         if (health != null)
         {
             health.DisableForGameOver();
+        }
+
+        gameOverUI ui = FindFirstObjectByType<gameOverUI>();
+        if (ui != null)
+        {
+            ui.ShowGameOver();
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
 
         Debug.Log("GAME OVER! Run ended on Wave " + currentWave);
@@ -255,6 +267,7 @@ public class waveManager : MonoBehaviour
             return;
 
         enemiesAlive--;
+        totalEnemiesKilled++;
 
         Debug.Log("Enemies remaining: " + enemiesAlive);
 
@@ -270,7 +283,43 @@ public class waveManager : MonoBehaviour
             return;
 
         fallsThisWave++;
+        totalPlayerFalls++;
 
         Debug.Log("Player falls this wave: " + fallsThisWave);
+    }
+
+    public float GetWaveTimeRemaining()
+    {
+        return waveTimer;
+    }
+
+    public float GetBreakTimeRemaining()
+    {
+        return breakTimer;
+    }
+
+    public bool IsWaveActive()
+    {
+        return waveActive;
+    }
+
+    public bool IsOnBreak()
+    {
+        return onBreak;
+    }
+
+    public int GetTotalEnemiesKilled()
+    {
+        return totalEnemiesKilled;
+    }
+
+    public int GetTotalPlayerFalls()
+    {
+        return totalPlayerFalls;
+    }
+
+    public int GetCurrentWave()
+    {
+        return currentWave;
     }
 }

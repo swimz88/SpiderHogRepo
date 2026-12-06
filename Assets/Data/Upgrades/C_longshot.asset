@@ -16,7 +16,7 @@ MonoBehaviour:
   upgradeName: Longshot
   description: Increases grapple range by 5%
   rarity: 0
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 98ffb073469fae44991fe7080ab29311, type: 3}
   price: 35
   category: 0
   effect: 2

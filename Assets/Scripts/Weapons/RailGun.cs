@@ -14,6 +14,8 @@ public class RailGun : MonoBehaviour
     public float fireCooldown = 1f;
     private float nextFireTime = 0f;
 
+    private float currentCooldownDuration = 1f;
+
     private Ray rayGun;
 
     private playerUpgrades upgrades;
@@ -34,6 +36,7 @@ public class RailGun : MonoBehaviour
 
         float effectiveCooldown = Mathf.Max(0.1f, fireCooldown * (1f - cooldownReduction));
 
+        currentCooldownDuration = effectiveCooldown;
         nextFireTime = Time.time + effectiveCooldown;
 
             RaycastHit hit;
@@ -69,5 +72,20 @@ public class RailGun : MonoBehaviour
 
             bullet.Initialize(endPoint);
         }
+    }
+
+    public bool IsReloading()
+    {
+        return Time.time < nextFireTime;
+    }
+
+    public float GetReloadProgress()
+    {
+        if (!IsReloading())
+            return 1f;
+
+        float remainingTime = nextFireTime - Time.time;
+
+        return Mathf.Clamp01(1f - (remainingTime / currentCooldownDuration));
     }
 }

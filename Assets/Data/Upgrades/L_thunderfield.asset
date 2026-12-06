@@ -16,7 +16,7 @@ MonoBehaviour:
   upgradeName: Thunder Field
   description: Periodically electrocute nearby enemies
   rarity: 2
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: a4af084e90cbe9b4b94ac6918a04a899, type: 3}
   price: 350
   category: 3
   effect: 11

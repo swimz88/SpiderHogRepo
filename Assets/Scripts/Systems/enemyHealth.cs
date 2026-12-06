@@ -12,6 +12,25 @@ public class enemyHealth : MonoBehaviour
     private float currentHealth;
     private bool isDead = false;
 
+    [Header("Web Snare")]
+    private float webSnareTimer = 0f;
+
+    public bool IsTrapped()
+    {
+        return webSnareTimer > 0f;
+    }
+
+    public void ApplyWebSnare(float duration)
+    {
+        if (isDead || duration <= 0f)
+            return;
+
+        // Keep whichever trap duration is longer.
+        webSnareTimer = Mathf.Max(webSnareTimer, duration);
+
+        Debug.Log(gameObject.name + " trapped for " + webSnareTimer + " seconds!");
+    }
+
     [Header("Kill Rewards")]
     public int killReward = 10;
     private playerCurrency currency;
@@ -36,6 +55,18 @@ public class enemyHealth : MonoBehaviour
         if (transform.position.y < deathHeight)
         {
             Die();
+        }
+
+        // Update Web Snare duration.
+        if (webSnareTimer > 0f)
+        {
+            webSnareTimer -= Time.deltaTime;
+
+            if (webSnareTimer <= 0f)
+            {
+                webSnareTimer = 0f;
+                Debug.Log(gameObject.name + " is no longer trapped!");
+            }
         }
     }
 

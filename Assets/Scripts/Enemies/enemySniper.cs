@@ -45,6 +45,15 @@ public class enemySniper : MonoBehaviour
 
     void Update()
     {
+        // Stop aiming and shooting while trapped.
+        enemyHealth health = GetComponent<enemyHealth>();
+
+        if (health != null && health.IsTrapped())
+        {
+            StopAiming();
+            return;
+        }
+
         if (player == null)
         {
             return;

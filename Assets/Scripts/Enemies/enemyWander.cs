@@ -45,6 +45,23 @@ public class enemyWander : MonoBehaviour
 
     void Update()
     {
+
+        // Stop enemy movement while trapped.
+        enemyHealth health = GetComponent<enemyHealth>();
+
+        if (health != null && health.IsTrapped())
+        {
+            if (controller.isGrounded && verticalVelocity < 0f)
+            {
+                verticalVelocity = -2f;
+            }
+
+            verticalVelocity += gravity * Time.deltaTime;
+
+            controller.Move(Vector3.up * verticalVelocity * Time.deltaTime);
+
+            return;
+        }
         // Determine whether we should chase the player.
         if (player != null)
         {

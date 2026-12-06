@@ -247,4 +247,16 @@ public class playerUpgrades : MonoBehaviour
 
         Debug.Log("All player upgrades have been reset.");
     }
+
+    public int GetTotalUpgradesPurchased()
+    {
+        int total = 0;
+
+        foreach (int stacks in upgradeStacks.Values)
+        {
+            total += stacks;
+        }
+
+        return total;
+    }
 }

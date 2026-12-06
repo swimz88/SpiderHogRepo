@@ -16,7 +16,7 @@ MonoBehaviour:
   upgradeName: Velocity
   description: Increases movement speed by 15%
   rarity: 1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: dc957bd2375451844a6d189d8a50603a, type: 3}
   price: 120
   category: 0
   effect: 1

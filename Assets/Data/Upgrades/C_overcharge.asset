@@ -16,7 +16,7 @@ MonoBehaviour:
   upgradeName: Overcharge
   description: Increases weapon damange by 25% for 45 seconds
   rarity: 0
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 917a576ecff55b44e82afd7fa36ca07d, type: 3}
   price: 40
   category: 1
   effect: 0
