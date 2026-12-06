@@ -1638,8 +1638,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::waveManager
   enemiesAlive: 0
   currentWave: 0
-  startingWaveTime: 90
-  extraTimePerWave: 30
+  startingWaveTime: 120
+  extraTimePerWave: 40
   breakDuration: 10
   wandererPrefab: {fileID: 1686387877817773533, guid: 50049f8ac355c164c9d644410cba8688, type: 3}
   sniperPrefab: {fileID: 9154770071946210981, guid: 3212d178611793f4d973feb835960e85, type: 3}
@@ -3792,7 +3792,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::merchantManager
   merchantPrefab: {fileID: 6683403320101969994, guid: 0f672e9aeb4ec894f9ca8469b41f619b, type: 3}
   merchantSpawnPoints: {fileID: 2002520418}
-  merchantDuration: 30
+  merchantDuration: 40
   merchantNotif: {fileID: 1182153194}
   merchantCountdown: {fileID: 1751063041}
   notificationDuration: 3

@@ -6,7 +6,7 @@ public class merchantManager : MonoBehaviour
     [Header("Merchant Settings")]
     public GameObject merchantPrefab;
     public Transform merchantSpawnPoints;
-    public float merchantDuration = 30f;
+    public float merchantDuration = 40f;
 
     [Header("Merchant UI")]
     public TMP_Text merchantNotif;

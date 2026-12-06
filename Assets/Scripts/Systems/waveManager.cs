@@ -8,8 +8,8 @@ public class waveManager : MonoBehaviour
 
     [Header("Wave Settings")]
     public int currentWave = 0;
-    public float startingWaveTime = 90f;
-    public float extraTimePerWave = 30f;
+    public float startingWaveTime = 120f;
+    public float extraTimePerWave = 40f;
     public float breakDuration = 10f;
 
     private float waveTimer;
